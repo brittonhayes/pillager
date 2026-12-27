@@ -1,3 +1,5 @@
+//go:build sliver
+
 package sliver
 
 import (

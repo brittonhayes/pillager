@@ -98,6 +98,16 @@ pillager hunt /target --exfil webhook \
 
 **Security**: AES-256-GCM encryption (`--exfil-encrypt`), TLS by default, automatic metadata (hostname, timestamp)
 
+### Sliver C2 support (opt-in build)
+
+Sliver exfiltration links the [Sliver](https://github.com/bishopfox/sliver) client libraries, which are licensed **GPL-3.0-or-later**. To keep the default pillager binaries (including the Homebrew, Scoop, and Docker releases) MIT-licensed, Sliver support is **not compiled in by default**. Build it in with the `sliver` tag:
+
+```bash
+go build -tags sliver ./cmd/pillager
+```
+
+Binaries built with `-tags sliver` embed GPL-3.0 code and, as a combined work, must be distributed under the terms of the GPL-3.0. Without the tag, `--exfil sliver` returns an error explaining how to rebuild.
+
 ---
 
 ## Configuration
